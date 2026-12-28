@@ -65,7 +65,7 @@ export function WindowPanel({ theme, layout, workspaceId, host, navigation }: Pl
     try {
       const client = getPaseoClient(`Window-${slot}`);
       const { entries } = await client.workspaces.list();
-      const workspace = entries.find((entry) => entry.projectRootPath.endsWith(`/${repo}`));
+      const workspace = entries.find((entry) => entry.projectRootPath?.endsWith(`/${repo}`));
       if (!workspace) {
         setNotice({
           tone: "error",
